@@ -1,0 +1,139 @@
+// TradingViewWidget.jsx
+import React, { useEffect, useRef, memo } from 'react';
+
+function TradingViewWidget() {
+  const container = useRef();
+
+  useEffect(
+    () => {
+      const script = document.createElement("script");
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+      script.type = "text/javascript";
+      script.async = true;
+      script.innerHTML = `
+        {
+          "allow_symbol_change": true,
+          "calendar": false,
+          "details": true,
+          "hide_side_toolbar": true,
+          "hide_top_toolbar": false,
+          "hide_legend": false,
+          "hide_volume": false,
+          "hotlist": true,
+          "interval": "D",
+          "locale": "en",
+          "save_image": true,
+          "style": "1",
+          "symbol": "NASDAQ:AAPL",
+          "theme": "dark",
+          "timezone": "Etc/UTC",
+          "backgroundColor": "rgba(112, 204, 189, 1)",
+          "gridColor": "rgba(242, 242, 242, 0.06)",
+          "watchlist": [
+            "FPMARKETS:GBPUSD",
+            "OANDA:GBPUSD",
+            "OANDA:EURUSD",
+            "CME_MINI:ES1!",
+            "CME_MINI:MES1!",
+            "CME_MINI:NQ1!",
+            "COINBASE:BTCUSD",
+            "BINANCE:BTCUSDT",
+            "BITSTAMP:BTCUSD",
+            "NASDAQ:TSLA",
+            "NASDAQ:NVDA",
+            "NASDAQ:AAPL",
+            "NASDAQ:META",
+            "NASDAQ:PLTR"
+          ],
+          "withdateranges": true,
+          "range": "ALL",
+          "compareSymbols": [
+            {
+              "symbol": "BITSTAMP:BTCUSD",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "BINANCE:BTCUSDT.P",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "CRYPTO:BTCUSD",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "BINANCE:SOLUSDT",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "BITSTAMP:ETHUSD",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "CRYPTOCAP:USDT.D",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "BINANCE:XRPUSDT",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "FPMARKETS:GBPUSD",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "FX:EURUSD",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "FX:USDJPY",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "OANDA:USDJPY",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "OANDA:GBPJPY",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "FOREXCOM:EURUSD",
+              "position": "SameScale"
+            },
+            {
+              "symbol": "FX:CADJPY",
+              "position": "SameScale"
+            }
+          ],
+          "show_popup_button": true,
+          "popup_height": "650",
+          "popup_width": "1000",
+          "studies": [
+            "STD;24h%Volume",
+            "STD;Accumulation_Distribution",
+            "STD;Balance%1of%1Power",
+            "STD;Gaps",
+            "STD;Money_Flow"
+          ],
+          "width": 980,
+          "height": 610
+        }`;
+      container.current.appendChild(script);
+    },
+    []
+  );
+
+  return (
+    <div className="tradingview-widget-container" ref={container}>
+      <div className="tradingview-widget-container__widget"></div>
+      <div className="tradingview-widget-copyright">
+        <a href="https://www.tradingview.com/symbols/NASDAQ-AAPL/" rel="noopener nofollow" target="_blank">
+          <span className="blue-text">AAPL stock chart</span>
+        </a>
+        <span className="trademark"> by TradingView</span>
+      </div>
+    </div>
+  );
+}
+
+export default memo(TradingViewWidget);
